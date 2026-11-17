@@ -11,6 +11,8 @@ import {applySceneCommand,DEFAULT_OBJECT_SIZE} from "./scene_commands.js";
 import {OFFICE_TEMPLATES,createSceneFromTemplate} from "./templates.js";
 import "./spatial_editor.css";
 
+const Spatial3D=React.lazy(()=>import("./Spatial3D.jsx"));
+
 const ITEM_LABELS={"desk":"智能工位","meeting-table":"会议桌","whiteboard":"智能白板","screen":"数据大屏","chair":"座椅","sofa":"沙发","cabinet":"储物柜","plant":"绿植","shelf":"书架","door":"门","furniture":"家具"};
 const MENU_KINDS=["desk","meeting-table","whiteboard","screen","chair","sofa","cabinet","plant","shelf"];
 const snap=(v)=>Math.round(v*4)/4;
@@ -185,6 +187,7 @@ export function SpatialEditor({onClose,onSettings}){
   const [scenes,setScenes]=useState(initial.scenes);
   const [error,setError]=useState(initial.error),[notice,setNotice]=useState("");
   const [selected,setSelected]=useState(null);
+  const [renderMode,setRenderMode]=useState("2d");
   const [gallery,setGallery]=useState(false),[pendingTemplate,setPendingTemplate]=useState("ai-studio");
   const fileRef=useRef(null),undo=useRef([]),redo=useRef([]);
   function update(next){
@@ -281,15 +284,20 @@ export function SpatialEditor({onClose,onSettings}){
         <p>点击添加至当前房间，或拖入画布精确摆放。</p>
       </aside>
       <main className="spatial-stage">
-        <div className="spatial-stage-bar"><span>2D 平面设计 · 米</span>
+        <div className="spatial-stage-bar">
+          <div className="spatial-view-switch" role="group" aria-label="空间渲染方式">
+            <Button size="small" type={renderMode==="2d"?"primary":"default"} onClick={()=>setRenderMode("2d")}>2D 编辑</Button>
+            <Button size="small" type={renderMode==="3d"?"primary":"default"} onClick={()=>setRenderMode("3d")}>3D 预览</Button>
+          </div>
           <div className="spatial-step-tools">
             <Button size="small" icon={<UndoOutlined/>} disabled={!undo.current.length} onClick={()=>travel(true)}>撤销</Button>
             <Button size="small" icon={<RedoOutlined/>} disabled={!redo.current.length} onClick={()=>travel(false)}>重做</Button>
             <span>{scene.rooms.length} 房间 · {scene.objects.length} 对象</span>
           </div>
         </div>
-        <Scene2D scene={scene} selected={selected} setSelected={setSelected} onMove={apply} activeKind={null} addAt={addAt}/>
-        <div className="spatial-stage-foot">拖动房间可整体移动设备；拖动工位可重新摆放。所有变更自动保存，运行态不受影响。</div>
+        {renderMode==="2d" ? <Scene2D scene={scene} selected={selected} setSelected={setSelected} onMove={apply} addAt={addAt}/>
+          : <React.Suspense fallback={<div className="spatial-3d-loading">正在加载 3D 渲染器…</div>}><Spatial3D scene={scene} selected={selected} onSelect={setSelected}/></React.Suspense>}
+        <div className="spatial-stage-foot">{renderMode==="2d"?"拖动房间或设备调整布局；所有变更自动保存。":"3D 与 2D 共用 SceneDocument v1；当前 3D 只读预览，编辑请切回 2D。"}</div>
       </main>
       <Properties scene={scene} selected={selected} apply={apply} onSelect={setSelected}/>
     </div>
