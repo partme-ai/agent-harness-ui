@@ -1,11 +1,12 @@
 // Partme original office-style workbench view. Read-only until the BFF is connected.
 import React, {useEffect, useMemo, useState} from 'react';
 import {Button, Input, Segmented, Tooltip} from 'antd';
-import {ArrowLeftOutlined, CheckCircleOutlined, ClockCircleOutlined, ReloadOutlined, SearchOutlined, SettingOutlined, WarningOutlined, ZoomInOutlined, ZoomOutOutlined} from '@ant-design/icons';
+import {ArrowLeftOutlined, CheckCircleOutlined, ClockCircleOutlined, EditOutlined, ReloadOutlined, SearchOutlined, SettingOutlined, WarningOutlined, ZoomInOutlined, ZoomOutOutlined} from '@ant-design/icons';
 import {loadOfficeProjection, visibleOfficeActors} from './office_projection.js';
 import {officeSceneTiles, officeFitZoom} from './office_scene.js';
 import {OfficeCommandRoom, DepartmentDetailRail, TeamRosterRail} from './OfficeControlPanels.jsx';
 import {createTransientViewState} from './transient_view_state.js';
+import {SpatialEditor} from './spatial/SpatialEditor.jsx';
 import './office_map.css';
 import './office_panorama.css';
 
@@ -140,7 +141,7 @@ function OverviewRail({data, error, onSettings}) {
 }
 
 // 保存视图镜头/过滤/侧栏的瞬时 UI 偏好，避免切换统一 Settings 后重置；不保存凭据或 Run 数据。
-const officeViewState = createTransientViewState({lens:'status',presentation:'map',railTab:'today',zoom:100,zoomTouched:false});
+const officeViewState = createTransientViewState({lens:'status',presentation:'map',railTab:'today',zoom:100,zoomTouched:false,editing:false});
 
 export function OfficeMapView({onSettings}) {
   const [projection, setProjection] = useState(null);
@@ -155,9 +156,10 @@ export function OfficeMapView({onSettings}) {
   const [search, setSearch] = useState('');
   const [zoom, setZoom] = useState(() => officeViewState.read().zoom);
   const [zoomTouched, setZoomTouched] = useState(() => officeViewState.read().zoomTouched);
+  const [editing,setEditing] = useState(() => officeViewState.read().editing);
   useEffect(() => {
-    officeViewState.patch({railTab,lens,presentation,zoom,zoomTouched});
-  }, [railTab,lens,presentation,zoom,zoomTouched]);
+    officeViewState.patch({railTab,lens,presentation,zoom,zoomTouched,editing});
+  }, [railTab,lens,presentation,zoom,zoomTouched,editing]);
 
   useEffect(() => {
     let mounted = true;
@@ -198,12 +200,14 @@ export function OfficeMapView({onSettings}) {
   const muted = !!error || projection?.stale;
   const disconnected = phase === 'error' && !projection;
   const stateText = error ? error.message : projection?.stale ? '运行快照已过期' : phase === 'ready' ? '数据已校验' : '正在读取工作台…';
+  if(editing) return <SpatialEditor onClose={()=>setEditing(false)} onSettings={onSettings}/>;
   return <section className="om-root" aria-label="数字办公室">
     <header className="om-toolbar">
       <div className="om-heading"><small>AGENT FABRIC / WORKSPACE</small><h1>数字办公室 <span>{projection?.workspace.name || '工作空间'}</span></h1><p>从全局态势进入真实 Agent、任务与运行证据</p></div>
       <div className="om-toolbar-actions">
         <span className={'om-health ' + (muted || disconnected ? 'warn' : '')} role="status"><span/>{stateText}</span>
         <Tooltip title="从事实源重新获取数据"><Button aria-label="刷新数字办公室" icon={<ReloadOutlined/>} onClick={() => setRevision(value => value + 1)} loading={phase === 'loading'}/></Tooltip>
+        <Button icon={<EditOutlined/>} onClick={() => setEditing(true)}>空间设计</Button>
         <Button icon={<SettingOutlined/>} onClick={() => onSettings?.('agent-connections')}>设置</Button>
       </div>
     </header>
