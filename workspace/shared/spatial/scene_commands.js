@@ -104,6 +104,44 @@ export function applySceneCommand(scene, command) {
       object.rotation=((object.rotation+command.degrees)%360+360)%360;
       break;
     }
+    case "assign-actor":{
+      const target=draft.objects.find(o=>o.id===command.anchorObjectId);
+      check(target && ["desk","meeting-table"].includes(target.kind),"只能将 Agent 放入有效的工位或会议席位");
+      check(typeof command.actorInstanceId==="string"&&command.actorInstanceId.trim(),"Agent 实例无效");
+      check(target.slots.includes(command.slot),"工位槽位不存在");
+      check(!draft.placements.some(p=>p.anchorObjectId===target.id&&p.slot===command.slot&&p.actorInstanceId!==command.actorInstanceId),
+        "工位已被其他 Agent 占用");
+      draft.placements=draft.placements.filter(p=>p.actorInstanceId!==command.actorInstanceId);
+      draft.placements.push({
+        id:command.id||uniqueId("placement"),
+        actorInstanceId:command.actorInstanceId,anchorObjectId:target.id,slot:command.slot,
+      });
+      break;
+    }
+    case "unassign-actor":{
+      check(draft.placements.some(p=>p.actorInstanceId===command.actorInstanceId),"Agent 未在此办公室入驻");
+      draft.placements=draft.placements.filter(p=>p.actorInstanceId!==command.actorInstanceId);
+      break;
+    }
+    case "bind-device":{
+      const target=draft.objects.find(o=>o.id===command.objectId);
+      check(target && ["whiteboard","screen","meeting-table"].includes(target.kind),"该对象不支持动态数据绑定");
+      check(command.capability && typeof command.capability==="object","必须选择已授权的数据能力");
+      const allowed=new Set(["sourceKind","resourceRef","projectionId","updateMode"]);
+      check(Object.keys(command.capability).every(k=>allowed.has(k)),"场景不能存储凭据或未授权字段");
+      const {sourceKind,resourceRef,projectionId,updateMode}=command.capability;
+      check(["agent-run","mcp-resource","workflow","business-metric"].includes(sourceKind),"无效的数据来源");
+      check(typeof resourceRef==="string"&&resourceRef.trim() && typeof projectionId==="string"&&projectionId.trim(),"缺少数据资源引用");
+      check(["snapshot","subscription"].includes(updateMode),"无效的更新模式");
+      draft.bindings=draft.bindings.filter(b=>!(b.objectId===target.id&&b.projectionId===projectionId));
+      draft.bindings.push({id:command.id||uniqueId("binding"),objectId:target.id,sourceKind,resourceRef,projectionId,updateMode});
+      break;
+    }
+    case "unbind-device":{
+      check(draft.bindings.some(binding=>binding.id===command.bindingId),"设备绑定不存在");
+      draft.bindings=draft.bindings.filter(binding=>binding.id!==command.bindingId);
+      break;
+    }
     case "delete-object":{
       check(draft.objects.some(o=>o.id===command.objectId),"设备不存在");
       const used=draft.placements.some(x=>x.anchorObjectId===command.objectId)||draft.bindings.some(x=>x.objectId===command.objectId);

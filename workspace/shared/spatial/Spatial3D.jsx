@@ -102,7 +102,7 @@ function getSceneCenter(projected){
   const minX=Math.min(...xs),maxX=Math.max(...xs),minZ=Math.min(...zs),maxZ=Math.max(...zs);
   return {x:(minX+maxX)/2,z:(minZ+maxZ)/2,span:Math.max(10,maxX-minX,maxZ-minZ)};
 }
-export function Spatial3D({scene,selected,onSelect}){
+export function Spatial3D({scene,selected,onSelect,verifiedActors,runtime}){
   const mount=useRef(null),cameraState=useRef(null);
   const [error,setError]=useState("");
   useEffect(()=>{
@@ -155,12 +155,16 @@ export function Spatial3D({scene,selected,onSelect}){
         const group=objectGroup(obj,selected?.kind==="object"&&selected.id===obj.id);
         selectables.push(group);threeScene.add(group);
       });
-      // Placements are a geometry-only avatar anchor. A real Run state is projected separately in P3.
+      // The avatar anchor is spatial only. Unknown or unauthorized actors must never appear "running".
       for(const placement of projected.placements){
         const group=new THREE.Group();
         group.position.set(placement.worldAnchor.x+.34,0,placement.worldAnchor.z+.42);
+        const verified=verifiedActors?.has(placement.actorInstanceId);
+        const state=verified?runtime?.[placement.actorInstanceId]?.state:null;
+        const color=!verified?0xa0a9b8:state==="running"?0x39a47c:state==="waiting"?0xd1a44e:
+          state==="failed"?0xcc615d:0x7687a7;
         const body=new THREE.Mesh(new THREE.CapsuleGeometry(.18,.42,4,8),
-          new THREE.MeshStandardMaterial({color:0x5267bc}));
+          new THREE.MeshStandardMaterial({color}));
         body.position.y=.48;group.add(body);
         threeScene.add(group);
       }
@@ -217,7 +221,7 @@ export function Spatial3D({scene,selected,onSelect}){
       renderer?.domElement?.remove();
       labels?.domElement?.remove();
     };
-  },[scene.id,scene.version.revision,selected?.id,selected?.kind]);
+  },[scene.id,scene.version.revision,selected?.id,selected?.kind,verifiedActors,runtime]);
   return <div className="spatial-3d-shell" role="region" aria-label="Three.js 3D 办公室视图">
     <div className="spatial-3d-mount" ref={mount}/>
     {error&&<div className="spatial-3d-error" role="alert">{error}<p>请切回 2D 进行编辑。此错误不会丢失空间数据。</p></div>}

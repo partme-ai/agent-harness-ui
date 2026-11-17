@@ -1,0 +1,24 @@
+.spatial-actors-palette{margin-top:12px;padding-top:12px;border-top:1px solid #e9edf2}
+.spatial-actor-title{display:flex;align-items:center;gap:6px;color:#4a617b}
+.spatial-actor-title strong{font-size:11px;flex:1}
+.spatial-actor-title button{height:22px}
+.spatial-actors-palette>p{font-size:10px;color:#98a5b3;line-height:1.5;margin:7px 0}
+.spatial-actor-disconnected{font-size:10px;line-height:1.65;color:#a0a9b5;background:#f4f7fb;border:1px solid #edf0f4;border-radius:6px;padding:9px}
+.spatial-actor-disconnected small{display:block;margin-top:6px}
+.spatial-actor-list{display:grid;gap:6px}
+.spatial-actor-list button{display:flex;align-items:center;gap:6px;padding:5px;background:#fff;border:1px solid #e4eaf1;border-radius:7px;font-size:10px;text-align:left}
+.spatial-actor-list button>span{display:grid;place-items:center;background:#4e70a9;color:white;width:24px;height:24px;border-radius:50%;font-size:9px}
+.spatial-actor-list button strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spatial-actor-list button small{color:#a1a9b7}
+.spatial-actor-list button:disabled{opacity:.55;cursor:not-allowed}
+.spatial-actor-list button:not(:disabled):hover{background:#f4f9ff;border-color:#aacbed;cursor:grab}
+.spatial-actor-runtime-note{font-size:10px;color:#94a3b6;line-height:1.6;padding:6px 0}
+.spatial-device-binding{display:flex;flex-direction:column;gap:8px;margin-top:13px;padding-top:11px;border-top:1px solid #edf1f5}
+.spatial-device-binding h4{font-size:11px;font-weight:700;margin:0;color:#58697c}
+.spatial-device-binding>p{font-size:10px;line-height:1.65;color:#97a4b2;margin:0}
+.spatial-binding-row{padding:8px 5px;display:flex;align-items:center;gap:6px;border:1px solid #e9edf2;border-radius:6px;background:#fafcff}
+.spatial-binding-row>span{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.spatial-binding-row b{font-size:10px;color:#647990}
+.spatial-binding-row small{font-size:10px;color:#8997a7;overflow-wrap:anywhere}
+.spatial-binding-row em{font-style:normal;font-size:10px;color:#9aa5b2}
+.spatial-actor-list button:not(:disabled):focus-visible{outline:2px solid #a1c8f2}

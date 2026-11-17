@@ -36,6 +36,9 @@ The automatic page chooses its layout from viewport width. The independent entri
 - Independent desktop, tablet, and mobile workbench entries plus a comparison page.
 - Conversation, task list, local project boards, office and creative spaces, and a dedicated settings surface.
 - A built-in Office Map view shared by work modes: original floor-plan styling, department/actor detail, bottom observation dock, and the same Settings Center. Its authorized BFF projection is not yet wired; no runtime data is simulated in production mode.
+- **Agent Spatial Workspace** extends Office Map with editable SVG floor plans, local revision-checked SceneDocument persistence, 12 customizable templates, JSON import/export, and a Three.js 3D preview reading the exact same scene.
+- **P3 adapter only**: authorized Agent placements, device capability references and durable Run event schemas have frontend support, but no authenticated Workbench BFF/Agent-Job end-to-end connection has been verified. P4 image import remains gated on P3 acceptance.
+- Design and status: [Scene model](docs/spatial/ADR-001-scene-contract.md), [2D editor](docs/spatial/P1-editor-templates.md), [3D](docs/spatial/P2-three-renderer.md), [P3 blockers](docs/spatial/P3-runtime-bindings-and-gate.md), [P4 plan](docs/spatial/P4-image-import-gated-design.md).
 - [In-depth BOSS workstation research (Chinese)](docs/workstation-boss-deep-research.md) and [office integration contract](docs/office-view-integration.md). The reference has a custom non-commercial license; no upstream code or visual assets were copied.
 - Menus and interactive pages for model services and gateway rules, knowledge bases and shared spaces, agents, resources, and system administration.
 - A local agent setup flow covering model selection, knowledge, agent configuration, trial, publishing, and device binding. Its checks and responses are simulated in the frontend.
