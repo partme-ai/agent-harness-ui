@@ -41,6 +41,7 @@ npm run preview -- --port 5189
 - **P3 授权接入准备**：实现 Agent 工位入驻、设备绑定和 Run 事件协议适配；后端 Agent-Job / MCP / Workbench BFF 尚未完成实际联调，未连接时不会显示模拟 Agent 或虚假执行结果。图片智能生成（P4）仍等待 P3 真实链路验收。
 - [Spatial P0 协议](docs/spatial/ADR-001-scene-contract.md) · [P1 编辑器](docs/spatial/P1-editor-templates.md) · [P2 3D](docs/spatial/P2-three-renderer.md) · [P3 接入与阻塞](docs/spatial/P3-runtime-bindings-and-gate.md) · [P4 待执行设计](docs/spatial/P4-image-import-gated-design.md)。
 - [BOSS 工作台深度调研与原创整合](docs/workstation-boss-deep-research.md) · [办公室前端与数据契约](docs/office-view-integration.md)。参考项目采用自定义非商业许可，未复制其代码或图片资产。
+- [BOSS + Agent Display 视觉语言整合 RFC](docs/spatial/RFC-boss-office-visual-language.md)：记录 BOSS 白色办公室、Agent HQ 3D 沙盘、Scene Skin 与真实 Runtime 分离、编辑器保真门槛。本文是设计规范，不代表目标画面已完成。
 - 模型服务与网关规则、知识库与共享空间、智能体、资源、系统管理等菜单和交互页面。
 - 模型选择、知识库、智能体配置、试聊、发布、绑定设备的本地引导流程；检查与回复均在前端模拟。
 - 原有配置路由见 [`src/catalog.ts`](src/catalog.ts)，新设置菜单映射见 [`workspace/shared/settings/harness_sections.js`](workspace/shared/settings/harness_sections.js)。
