@@ -1,0 +1,22 @@
+.floorplan-upstream-host{display:flex;flex-direction:column;min-width:0;height:100%;min-height:590px;background:#f9fafc;color:#314158}
+.floorplan-upstream-host *{box-sizing:border-box}
+.floorplan-upstream-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 19px;background:#fff;border-bottom:1px solid #e8edf3}
+.floorplan-upstream-brow{font-size:10px;letter-spacing:1.2px;color:#8b9aad;font-weight:700}
+.floorplan-upstream-heading h1{margin:3px 0 5px;font-size:18px;line-height:1.4;font-weight:730}
+.floorplan-upstream-heading p{font-size:11px;color:#8e9bac;line-height:1.7;margin:0}
+.floorplan-upstream-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 14px;background:#fff;border-bottom:1px solid #e8edf3}
+.floorplan-upstream-actions{display:flex;align-items:center;gap:9px}
+.floorplan-upstream-status{font-size:10px;color:#8e9bad}
+.floorplan-upstream-open{display:inline-flex;gap:5px;align-items:center;padding:5px 8px;font-size:11px;border:1px solid #e0e8f1;border-radius:6px;color:#546b87;text-decoration:none}
+.floorplan-upstream-open:hover{background:#f1f6fc}
+.floorplan-upstream-frame{position:relative;flex:1;display:flex;overflow:hidden;min-height:430px;padding:10px;background:#f3f6fa}
+.floorplan-upstream-frame iframe{flex:1;width:100%;height:100%;min-height:410px;border:1px solid #d8e1ec;border-radius:7px;background:#fff;box-shadow:0 6px 18px #25344b0b}
+.floorplan-upstream-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 15px;background:#fff;border-top:1px solid #e9edf2;color:#94a0ad;font-size:10px;line-height:1.6}
+.floorplan-upstream-footer a{color:#6485a7}
+.floorplan-upstream-footer code{font-size:10px;color:#667d94}
+.floorplan-upstream-missing{display:flex;flex:1;align-items:center;flex-direction:column;justify-content:center;text-align:center;padding:30px}
+.floorplan-upstream-missing>span{font-size:28px;color:#c79e74}
+.floorplan-upstream-missing h2{margin:10px 0 0;font-size:15px}
+.floorplan-upstream-missing p{font-size:12px;max-width:560px;color:#8e9eaf;line-height:1.8}
+.floorplan-upstream-missing code{background:#e5ebf3;border-radius:3px;padding:2px 4px}
+@media(max-width:800px){.floorplan-upstream-host{min-height:510px;height:auto}.floorplan-upstream-heading{flex-wrap:wrap;padding:11px}.floorplan-upstream-frame{padding:4px;min-height:460px}.floorplan-upstream-tools{padding:7px}.floorplan-upstream-frame iframe{min-height:445px}}

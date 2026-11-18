@@ -143,7 +143,7 @@ function OverviewRail({data, error, onSettings}) {
 // 保存视图镜头/过滤/侧栏的瞬时 UI 偏好，避免切换统一 Settings 后重置；不保存凭据或 Run 数据。
 const officeViewState = createTransientViewState({lens:'status',presentation:'map',railTab:'today',zoom:100,zoomTouched:false,editing:false});
 
-export function OfficeMapView({onSettings}) {
+export function OfficeMapView({onSettings,onNavigate}) {
   const [projection, setProjection] = useState(null);
   const [phase, setPhase] = useState('loading');
   const [error, setError] = useState(null);
@@ -207,7 +207,8 @@ export function OfficeMapView({onSettings}) {
       <div className="om-toolbar-actions">
         <span className={'om-health ' + (muted || disconnected ? 'warn' : '')} role="status"><span/>{stateText}</span>
         <Tooltip title="从事实源重新获取数据"><Button aria-label="刷新数字办公室" icon={<ReloadOutlined/>} onClick={() => setRevision(value => value + 1)} loading={phase === 'loading'}/></Tooltip>
-        <Button icon={<EditOutlined/>} onClick={() => setEditing(true)}>空间设计</Button>
+        <Button type="primary" icon={<EditOutlined/>} onClick={() => onNavigate?.("floorplan-originals")}>原版空间设计</Button>
+        <Button type="text" onClick={() => setEditing(true)}>实验性场景编辑</Button>
         <Button icon={<SettingOutlined/>} onClick={() => onSettings?.('agent-connections')}>设置</Button>
       </div>
     </header>

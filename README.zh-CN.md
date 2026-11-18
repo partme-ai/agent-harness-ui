@@ -37,6 +37,7 @@ npm run preview -- --port 5189
 - 对话、任务列表、本地项目看板、工作与创作空间，以及独立设置界面。
 - `数字办公室`作为跨办公/编程/创作模式的内置 View，具备原创部门平面布局、工位/团队详情、底部观察模式和统一设置入口；当前从授权 BFF 读取快照的接口尚未接通，无服务时明确显示未连接。
 - **Agent Spatial Workspace**：在数字办公室内打开「空间设计」，编辑 2D 房间与设备、保存/恢复本地草稿、导入/导出 JSON、选择 12 套可编辑模板，并用同一 SceneDocument 切换 Three.js 3D 预览。
+- **原版先行**：新增「空间设计原版」核心 View，原样引入 MIT 许可的 `floorplan-3d` 和 `floorplan-3d-ai`，完整保留上游页面；分别用独立来源运行，避免相同的场景保存键发生冲突，并隔离原版 AI 配置。启动说明及保真矩阵：[ADR-002](docs/spatial/ADR-002-copy-first-floorplan-integration.md)。
 - **P3 授权接入准备**：实现 Agent 工位入驻、设备绑定和 Run 事件协议适配；后端 Agent-Job / MCP / Workbench BFF 尚未完成实际联调，未连接时不会显示模拟 Agent 或虚假执行结果。图片智能生成（P4）仍等待 P3 真实链路验收。
 - [Spatial P0 协议](docs/spatial/ADR-001-scene-contract.md) · [P1 编辑器](docs/spatial/P1-editor-templates.md) · [P2 3D](docs/spatial/P2-three-renderer.md) · [P3 接入与阻塞](docs/spatial/P3-runtime-bindings-and-gate.md) · [P4 待执行设计](docs/spatial/P4-image-import-gated-design.md)。
 - [BOSS 工作台深度调研与原创整合](docs/workstation-boss-deep-research.md) · [办公室前端与数据契约](docs/office-view-integration.md)。参考项目采用自定义非商业许可，未复制其代码或图片资产。

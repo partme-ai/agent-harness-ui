@@ -8,7 +8,8 @@
     "desktop:macos": "sh scripts/build-desktop-macos.sh",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "preview": "python3 scripts/serve.py"
+    "preview": "python3 scripts/serve.py",
+    "preview:floorplans": "python3 scripts/serve_floorplans.py"
   },
   "dependencies": {
     "@ant-design/icons": "6.3.2",

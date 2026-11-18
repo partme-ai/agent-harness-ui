@@ -3,6 +3,12 @@ import {mkdir,writeFile,cp,rm} from 'node:fs/promises';
 await mkdir('dist',{recursive:true});
 // 浏览器验证夹具由测试脚本临时生成，正常构建不携带测试入口。
 await rm('dist/checks',{recursive:true,force:true});
+/* Keep both MIT editor originals unchanged in dist; the preview uses an isolated origin. */
+await rm('dist/reference',{recursive:true,force:true});
+for(const id of ['floorplan-3d','floorplan-3d-ai']){
+ await cp('workspace/third_party/'+id,'dist/reference/'+id,{recursive:true});
+}
+
 await mkdir('dist/licenses',{recursive:true});
 await cp('src/vendor/weknora/LICENSE','dist/licenses/weknora-LICENSE.txt');
 await cp('src/vendor/weknora/NOTICE.md','dist/licenses/weknora-NOTICE.md');

@@ -12,6 +12,17 @@ export const BUILTIN_WORKBENCH_VIEWS = Object.freeze([
     provider: 'agent-fabric-projection',
     readOnly: true,
   }),
+  Object.freeze({
+    id:'floorplan-originals',
+    label:'空间设计原版',
+    icon:'floorplan-originals',
+    version:1,
+    layouts:Object.freeze(['desktop','tablet','mobile']),
+    requiredCapabilities:Object.freeze([]),
+    supportedActors:Object.freeze([]),
+    provider:'isolated-mit-upstream',
+    readOnly:false,
+  }),
 ]);
 
 export function findBuiltinWorkbenchView(id) {
